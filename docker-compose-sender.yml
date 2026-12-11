@@ -22,7 +22,7 @@ services:
     volumes:
       - ssl-store-sd:/ssl-store
   gateway-sender:
-    image: harbor.safe4soc.cosypoc.fr/s4s/gateway:1.0.3
+    image: harbor.safe4soc.cosypoc.fr/s4s/gateway:1.0.4
     container_name: s4s.gateway-sender
     build:
       context: ./gateway
@@ -50,19 +50,19 @@ services:
       SSL_KEY_STORE: /store/keystore.p12
       SSL_KEY_STORE_PASSWORD: "${KEY_STORE_PASSWORD:-password}"
       SSL_KEY_ALIAS: 1
- 
+
       SSL_TRUST_STORE: /store/truststore.p12
       SSL_TRUST_STORE_PASSWORD: "${TRUST_STORE_PASSWORD:-password}"
 
-      GATEWAY_PROTOCOL: https     # for communication from gateway sender to gateway receiver
+      GATEWAY_PROTOCOL: https # for communication from gateway sender to gateway receiver
       SSL_INBOUND_ACTIVATED: false
       SSL_OUTBOUND_ACTIVATED: true
-      SSL_MTLS_SETTING: want      # mTLS optional  none|want|need
+      SSL_MTLS_SETTING: want # mTLS optional  none|want|need
 
       GATEWAY_ROLE: SENDER
       GATEWAY_DOMAIN: "${GATEWAY_DOMAIN_FOR_SENDER:-gateway-sender}" # Gateway Name
-      KAFKA_LOCAL_DOMAIN: xxxxx   #not used in this role
-      KAFKA_LOCAL_PORT: xxxx      #not used in this role
+      KAFKA_LOCAL_DOMAIN: xxxxx #not used in this role
+      KAFKA_LOCAL_PORT: xxxx #not used in this role
       KAFKA_TOPIC: my_processed
       GATEWAY_RECEIVER_DOMAIN: gateway-receiver
       GATEWAY_RECEIVER_PORT: 10081
